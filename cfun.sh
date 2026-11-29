@@ -46,7 +46,7 @@ repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 name=${source_file##*/}
 output=$repo_dir/build/${name%.c}
 mkdir -p -- "$repo_dir/build"
-"${CC:-cc}" -std=c17 -Wall -Wextra -Wpedantic "$source_file" "${flags[@]}" -o "$output"
+"${CC:-cc}" -std=c23 -Wall -Wextra -Wpedantic "$source_file" "${flags[@]}" -o "$output"
 
 if [[ $run == true ]]; then
     exec "$output"
